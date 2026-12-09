@@ -6,7 +6,9 @@ export const education: Education[] = [
     university: "BINUS University",
     specialization: "Intelligent Systems",
     startDate: "2023",
-    endDate: "2027",
-    gpa: undefined,
-  }
+    endDate: "July 2027",
+    expected: true,
+    gpa: "3.89 / 4.00",
+    honors: ["Dean's List 2025, School of Computer Science"],
+  },
 ];

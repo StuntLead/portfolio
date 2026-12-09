@@ -2,121 +2,98 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Project, ProjectMedia } from "@/types/portfolio";
-import { Reveal } from "@/components/motion/Reveal";
+import { Project } from "@/types/portfolio";
 import { ProjectLightbox } from "./ProjectLightbox";
+import { container } from "@/components/layout/Section";
+import { cn } from "@/lib/utils";
 
 export function ProjectGallery({ project }: { project: Project }) {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  if (!project.media || project.media.length === 0) {
-    return null;
-  }
+  if (!project.media || project.media.length === 0) return null;
 
   const images = project.media.filter((m) => m.type === "image");
   const otherMedia = project.media.filter((m) => m.type !== "image");
 
-  const handleImageClick = (imageIndex: number) => {
-    setLightboxIndex(imageIndex);
+  const open = (index: number) => {
+    setLightboxIndex(index);
     setLightboxOpen(true);
   };
 
   return (
-    <>
-      <div className="py-24 border-t border-border">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-editorial">
-          <Reveal>
-            <h2 className="text-sm font-mono text-muted-foreground uppercase tracking-wider mb-12">Gallery & Media</h2>
-          </Reveal>
-          
-          <div className="space-y-12">
-            {/* Render Video and Embed Media First */}
-            {otherMedia.map((mediaItem: ProjectMedia, idx: number) => {
-              if (mediaItem.type === "video") {
-                return (
-                  <Reveal key={`other-${idx}`} className="mb-16">
-                    <div className="rounded-md border border-border bg-surface overflow-hidden">
-                      <video 
-                        controls 
-                        preload="metadata"
-                        className="w-full aspect-video object-cover"
-                        poster={mediaItem.poster}
-                      >
-                        <source src={mediaItem.src} type="video/mp4" />
-                        Your browser does not support the video tag.
-                      </video>
-                      {mediaItem.title && (
-                        <div className="p-4 border-t border-border bg-background">
-                          <p className="text-sm font-mono text-muted-foreground">{mediaItem.title}</p>
-                        </div>
-                      )}
-                    </div>
-                  </Reveal>
-                );
-              }
+    <section aria-labelledby="media-heading" className="border-t border-rule">
+      <div className={cn(container, "grid gap-x-12 gap-y-8 py-12 md:grid-cols-[11rem_1fr] md:py-20 lg:grid-cols-[13rem_1fr]")}>
+        <h2 id="media-heading" className="font-sans text-body font-semibold tracking-normal">
+          Screens and media
+        </h2>
 
-              if (mediaItem.type === "embed") {
-                return (
-                  <Reveal key={`other-${idx}`} className="mb-16">
-                    <div className="rounded-md border border-border bg-surface overflow-hidden w-full aspect-[4/3] md:aspect-video">
-                      <iframe
-                        src={mediaItem.src}
-                        title={mediaItem.title || "Embedded Content"}
-                        className="w-full h-full border-0"
-                        allowFullScreen
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        <div className="min-w-0 space-y-8">
+          {images.length > 0 && (
+            <div className="space-y-4">
+              <button
+                type="button"
+                onClick={() => open(0)}
+                aria-label={`Enlarge: ${images[0].alt || project.title}`}
+                className="relative block aspect-video w-full overflow-hidden rounded-md border border-rule bg-surface"
+              >
+                <Image
+                  src={images[0].src}
+                  alt={images[0].alt || `${project.title} screenshot`}
+                  fill
+                  sizes="(max-width: 1152px) 100vw, 900px"
+                  className="object-contain"
+                />
+              </button>
+
+              {images.length > 1 && (
+                <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+                  {images.slice(1).map((img, i) => (
+                    <button
+                      key={img.src}
+                      type="button"
+                      onClick={() => open(i + 1)}
+                      aria-label={`Enlarge: ${img.alt || `${project.title} image ${i + 2}`}`}
+                      className="relative block aspect-video overflow-hidden rounded-md border border-rule bg-surface"
+                    >
+                      <Image
+                        src={img.src}
+                        alt={img.alt || `${project.title} image ${i + 2}`}
+                        fill
+                        sizes="(max-width: 768px) 50vw, 300px"
+                        className="object-cover"
                       />
-                    </div>
-                  </Reveal>
-                );
-              }
-              
-              return null;
-            })}
-
-            {/* Render Image Gallery */}
-            {images.length > 0 && (
-              <Reveal>
-                <div className="space-y-4">
-                  {/* Primary Large Image */}
-                  <div 
-                    className="relative aspect-video rounded-md border border-border bg-surface overflow-hidden cursor-pointer hover:border-foreground/30 transition-colors group"
-                    onClick={() => handleImageClick(0)}
-                  >
-                    <Image 
-                      src={images[0].src} 
-                      alt={images[0].alt || `${project.title} primary screenshot`}
-                      fill
-                      sizes="(max-width: 1280px) 100vw, 1280px"
-                      className="object-contain group-hover:scale-[1.01] transition-transform duration-300"
-                    />
-                  </div>
-
-                  {/* Thumbnail Strip for Remaining Images */}
-                  {images.length > 1 && (
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                      {images.slice(1).map((img, idx) => (
-                        <div 
-                          key={`thumb-${idx}`}
-                          className="relative aspect-video rounded-md border border-border bg-surface overflow-hidden cursor-pointer hover:border-foreground/30 transition-colors group"
-                          onClick={() => handleImageClick(idx + 1)}
-                        >
-                          <Image 
-                            src={img.src} 
-                            alt={img.alt || `${project.title} screenshot ${idx + 2}`}
-                            fill
-                            sizes="(max-width: 768px) 50vw, 25vw"
-                            className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                    </button>
+                  ))}
                 </div>
-              </Reveal>
-            )}
-          </div>
+              )}
+            </div>
+          )}
+          {otherMedia.map((item) =>
+            item.type === "video" ? (
+              <figure key={item.src}>
+                <video controls preload="metadata" poster={item.poster} className="aspect-video w-full rounded-md border border-rule bg-surface">
+                  <source src={item.src} type="video/mp4" />
+                </video>
+                {item.title && <figcaption className="mt-2 text-meta text-graphite">{item.title}</figcaption>}
+              </figure>
+            ) : (
+              <figure key={item.src}>
+                <div className="aspect-video w-full overflow-hidden rounded-md border border-rule bg-surface">
+                  <iframe
+                    src={item.src}
+                    title={item.title || "Embedded media"}
+                    loading="lazy"
+                    className="h-full w-full border-0"
+                    allowFullScreen
+                    allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  />
+                </div>
+                {item.title && <figcaption className="mt-2 text-meta text-graphite">{item.title}</figcaption>}
+              </figure>
+            ),
+          )}
+
         </div>
       </div>
 
@@ -127,6 +104,6 @@ export function ProjectGallery({ project }: { project: Project }) {
         onClose={() => setLightboxOpen(false)}
         onIndexChange={setLightboxIndex}
       />
-    </>
+    </section>
   );
 }

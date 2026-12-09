@@ -4,52 +4,44 @@ export const experience: Experience[] = [
   {
     company: "PT Bank Hibank Indonesia",
     role: "IT Developer Intern",
-    team: "Tech Modernization — Middleware Development",
+    team: "Tech Modernization and Middleware",
     employmentType: "Internship",
-    location: "Jakarta, Indonesia",
+    location: "Jakarta",
     startDate: "Feb 2026",
     current: true,
-    description: "Contributing to digital banking systems across middleware, full-stack applications, API integration, relational databases, testing, and internal automation.",
     highlights: [
-      "Developed full-stack modules for a digital banking Biller Management platform, working across frontend interfaces, backend services, and relational database structures.",
-      "Built and maintained RESTful middleware services and third-party integrations, managing request/response mapping, API testing, and database validation.",
-      "Implemented relational backend joins and service-layer logic to consolidate interconnected supplier, product, and customer data.",
-      "Developed internal Human Capital applications including CV screening, Recruitment Tracker, and automated letter generation covering ERD design, frontend, and backend.",
-      "Supported modernization of banking systems including legacy middleware services, response-code mapping, deployment support, and SOA/Solace messaging training."
+      "Built a Gemini API tool in Google Apps Script that cut CV screening from about 10 minutes to about 13 seconds per CV for the Human Capital department.",
+      "Shipped four production HR apps on my own for 10+ staff: CV screening, a letter generator with automated emails, a recruitment tracker and an internal job board.",
+      "Built backend and frontend modules for a Biller Management platform (React, Spring Boot, PostgreSQL) that replaces a legacy PHP/MySQL mPOS, and co-designed its schema with a staff engineer.",
+      "Mapped HTTP 404/500 biller responses to failed transactions, which the SOA layer reads to reverse the customer's balance automatically.",
+      "Traced production logs for biller top-ups during the core banking upgrade from Temenos R12 to R24, and produce the monthly QRIS analysis from SQL Server for management and Board reporting.",
     ],
-    technologies: [
-      "C#", ".NET", "PHP", "REST APIs", "SQL Server", "DBeaver", "HTML", "CSS", "JavaScript", "Git", "GitHub", "Postman", "Swagger / OpenAPI", "SOA", "Solace"
-    ]
+    technologies: ["Java", "Spring Boot", "React", "PostgreSQL", "SQL Server", "Google Apps Script", "Gemini API", "C#/.NET", "Postman"],
   },
   {
-    company: "DataAnnotation.tech",
-    role: "Freelance AI Evaluator & Prompt Engineer",
-    employmentType: "Freelance / Contract",
+    company: "Aula Simfonia Jakarta",
+    role: "Independent security researcher",
+    employmentType: "Responsible disclosure",
+    location: "Jakarta",
+    startDate: "Mar 2026",
+    endDate: "Apr 2026",
+    highlights: [
+      "Found and reported two flaws in a live e-ticketing API: a payment bypass, and an insecure direct object reference that exposed 18,000+ sequential orders.",
+      "Wrote a reproducible Postman proof of concept and remediation guidance, verified the vendor's patch, and received an official acknowledgment.",
+    ],
+    technologies: ["API security", "Postman", "Browser dev tools"],
+  },
+  {
+    company: "DataAnnotation",
+    role: "AI evaluator",
+    employmentType: "Freelance",
     location: "Remote",
     startDate: "Mar 2026",
     current: true,
     highlights: [
-      "Evaluated Large Language Model outputs across coding, logical reasoning, and factual accuracy tasks using structured human-feedback workflows.",
-      "Designed and tested complex multi-turn prompts to identify reasoning failures, edge cases, and alignment issues in AI-generated responses.",
-      "Produced high-quality annotated evaluation data while maintaining consistency, factual rigor, and detailed reasoning standards across technical tasks."
+      "Design rubrics that score LLM outputs on coding quality, reasoning, factual accuracy and instruction following.",
+      "Test models in live multi-turn sessions and write edge-case prompts that expose failure modes. The work is under NDA, so models and tasks aren't named.",
     ],
-    technologies: [
-      "LLM Evaluation", "Prompt Engineering", "RLHF", "AI Evaluation"
-    ]
+    technologies: ["LLM evaluation", "Prompt design"],
   },
-  {
-    company: "Aula Simfonia Jakarta",
-    role: "Independent Security Researcher",
-    employmentType: "Independent / Bug Bounty",
-    location: "Jakarta, Indonesia",
-    startDate: "Mar 2026",
-    endDate: "Apr 2026",
-    highlights: [
-      "Discovered and responsibly disclosed two critical API vulnerabilities in an e-ticketing system: a payment-bypass business logic flaw and an Insecure Direct Object Reference (IDOR).",
-      "Produced a technical Proof of Concept and remediation guidance, collaborated with management through successful patching, and received official acknowledgment and a security reward."
-    ],
-    technologies: [
-      "API Security", "Postman", "REST APIs"
-    ]
-  }
 ];

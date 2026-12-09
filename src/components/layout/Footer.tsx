@@ -1,31 +1,15 @@
 import { profile } from "@/data/profile";
-import Link from "next/link";
-import { MotionLink } from "@/components/motion/MotionLink";
+import { container } from "@/components/layout/Section";
+import { cn } from "@/lib/utils";
 
 export function Footer() {
-  const year = new Date().getFullYear();
-  
   return (
-    <footer className="bg-background py-12 border-t border-border">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-editorial flex flex-col md:flex-row items-center justify-between">
-        <p className="text-sm text-muted-foreground font-mono">
-          © {year} {profile.name}
+    <footer className="border-t border-rule">
+      <div className={cn(container, "flex flex-col gap-2 py-8 text-meta text-graphite sm:flex-row sm:items-center sm:justify-between")}>
+        <p>
+          {profile.name}, {profile.location}
         </p>
-        <div className="flex items-center space-x-6 mt-4 md:mt-0 text-sm text-muted-foreground">
-          {profile.github && (
-            <MotionLink href={profile.github} isExternal>
-              GitHub
-            </MotionLink>
-          )}
-          {profile.linkedin && (
-            <MotionLink href={profile.linkedin} isExternal>
-              LinkedIn
-            </MotionLink>
-          )}
-          <Link href="/#about" className="hover:text-foreground transition-colors">
-            About
-          </Link>
-        </div>
+        <p>Set in Newsreader and Hanken Grotesk.</p>
       </div>
     </footer>
   );

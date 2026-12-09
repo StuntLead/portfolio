@@ -1,36 +1,21 @@
 import { SkillCategory } from "@/types/portfolio";
 
+// Ordered by how much I use each group day to day.
 export const skills: SkillCategory[] = [
   {
-    title: "LANGUAGES",
-    skills: ["Python", "C#", "Java", "JavaScript", "SQL", "PHP", "C"]
+    title: "Most used",
+    skills: ["Java", "Spring Boot", "React", "Python", "REST APIs", "Git", "Postman", "Google Apps Script"],
   },
   {
-    title: "FRONTEND",
-    skills: ["HTML", "CSS", "JavaScript", "Tailwind CSS"]
+    title: "Data",
+    skills: ["PostgreSQL", "SQL Server (stored procedures, reporting)", "MySQL", "Schema and ERD design"],
   },
   {
-    title: "BACKEND & APIs",
-    skills: [".NET", "REST APIs", "Service / Repository Architecture", "Middleware Integration"]
+    title: "AI and ML",
+    skills: ["Gemini API", "LLM evaluation", "PyTorch", "TensorFlow", "scikit-learn", "Hugging Face", "YOLOv8", "Time-series forecasting"],
   },
   {
-    title: "DATABASES",
-    skills: ["SQL Server", "Relational Databases", "ERD", "DBeaver"]
+    title: "Maintained, not primary",
+    skills: ["C#/.NET (middleware API)", "PHP"],
   },
-  {
-    title: "AI / MACHINE LEARNING",
-    skills: ["PyTorch", "TensorFlow / Keras", "Scikit-learn", "Hugging Face", "YOLOv8", "Pandas", "NumPy", "LLM Evaluation", "Prompt Engineering"]
-  },
-  {
-    title: "TESTING & INTEGRATION",
-    skills: ["Postman", "Swagger / OpenAPI", "API Testing", "Integration Testing", "Log Analysis"]
-  },
-  {
-    title: "ARCHITECTURE",
-    skills: ["Service-Oriented Architecture", "Event-Driven Architecture", "High Availability Concepts", "Solace / Publish-Subscribe"]
-  },
-  {
-    title: "DEVELOPER TOOLS",
-    skills: ["Git", "GitHub"]
-  }
 ];

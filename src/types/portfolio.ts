@@ -1,12 +1,13 @@
 export type Profile = {
   name: string;
-  headline: string;
-  bio: string;
+  /** One or two sentences in first person, shown under the name. Facts, not adjectives. */
+  intro: string;
+  /** Optional line about what roles you're open to and from when. Hidden when null. */
+  availability: string | null;
   email: string | null;
   linkedin: string | null;
   github: string | null;
   location: string | null;
-  availability: string | null;
   resumeUrl: string | null;
 };
 
@@ -20,7 +21,7 @@ export type Metric = {
   value: string;
 };
 
-export type ProjectCategory = "software" | "ai" | "research" | "product";
+export type ProjectCategory = "software" | "ai" | "research" | "product" | "security";
 
 export type ProjectLink = {
   label: string;
@@ -40,11 +41,17 @@ export type ProjectMedia = {
 export type Project = {
   slug: string;
   title: string;
-  shortTitle?: string;
   category: ProjectCategory;
+  /** "selected" projects lead the homepage index; "earlier" ones sit in a shorter list below it. */
+  tier: "selected" | "earlier";
+  /** Plain label for what the thing is, e.g. "Internal tool in production". */
+  kind: string;
+  /** The single result worth reading first, shown in the homepage index. */
+  result?: string;
+  /** Where or for whom the work was done, when that matters. */
+  context?: string;
+  period?: string;
   status?: string;
-  featured: boolean;
-  featuredLevel?: "primary" | "secondary";
   description: string;
   problem?: string;
   solution?: string;
@@ -52,10 +59,7 @@ export type Project = {
   role?: string;
   team?: TeamMember[];
   technologies: string[];
-  skills?: string[];
   metrics?: Metric[];
-  
-  // New Media and Link Data Models
   thumbnail?: string;
   media?: ProjectMedia[];
   links?: ProjectLink[];
@@ -71,7 +75,8 @@ export type Publication = {
   pages?: string;
   doi?: string;
   url?: string;
-  methodology?: string[];
+  /** Slug of the project page that explains the paper, if there is one. */
+  projectSlug?: string;
 };
 
 export type Experience = {
@@ -94,7 +99,10 @@ export type Education = {
   specialization?: string;
   startDate: string;
   endDate?: string;
+  /** True while the degree is still in progress. */
+  expected?: boolean;
   gpa?: string;
+  honors?: string[];
 };
 
 export type SkillCategory = {

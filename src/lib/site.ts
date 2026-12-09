@@ -1,9 +1,6 @@
 /**
- * Centralized site configuration.
- * 
- * IMPORTANT: The production domain is currently unknown.
- * Do not fabricate a production URL (e.g. example.com or localhost) for public metadata.
- * Sitemaps, JSON-LD, and Canonical URLs will selectively disable or throw if this is missing.
+ * Canonical address of the live site, used for the sitemap, robots.txt,
+ * structured data and link previews. Override with NEXT_PUBLIC_SITE_URL
+ * if the site moves to a custom domain.
  */
-
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? null;
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://fernando-darren.vercel.app";

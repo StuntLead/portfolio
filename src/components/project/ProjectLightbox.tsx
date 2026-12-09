@@ -60,14 +60,14 @@ export function ProjectLightbox({
   return (
     <AnimatePresence>
       {isOpen && currentImage && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center">
+        <div role="dialog" aria-modal="true" aria-label="Image viewer" className="fixed inset-0 z-[100] flex items-center justify-center">
           {/* Backdrop */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-background/95 cursor-pointer backdrop-blur-sm"
+            className="absolute inset-0 bg-paper/95 cursor-pointer backdrop-blur-sm"
             onClick={onClose}
             aria-label="Close lightbox"
           />
@@ -76,7 +76,7 @@ export function ProjectLightbox({
           <div className="absolute top-4 right-4 z-[101]">
             <button
               onClick={onClose}
-              className="p-3 text-muted-foreground hover:text-foreground bg-background/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="p-3 text-graphite hover:text-ink bg-paper/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger"
               aria-label="Close"
             >
               <X className="w-6 h-6" />
@@ -88,7 +88,7 @@ export function ProjectLightbox({
               <div className="absolute left-4 top-1/2 -translate-y-1/2 z-[101]">
                 <button
                   onClick={(e) => { e.stopPropagation(); handlePrevious(); }}
-                  className="p-3 text-muted-foreground hover:text-foreground bg-background/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="p-3 text-graphite hover:text-ink bg-paper/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger"
                   aria-label="Previous image"
                 >
                   <ChevronLeft className="w-6 h-6" />
@@ -97,7 +97,7 @@ export function ProjectLightbox({
               <div className="absolute right-4 top-1/2 -translate-y-1/2 z-[101]">
                 <button
                   onClick={(e) => { e.stopPropagation(); handleNext(); }}
-                  className="p-3 text-muted-foreground hover:text-foreground bg-background/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="p-3 text-graphite hover:text-ink bg-paper/50 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ledger"
                   aria-label="Next image"
                 >
                   <ChevronRight className="w-6 h-6" />
@@ -126,7 +126,7 @@ export function ProjectLightbox({
               />
             </div>
             {currentImage.caption && (
-              <div className="absolute bottom-[-2rem] text-center w-full text-sm text-muted-foreground font-mono">
+              <div className="absolute bottom-[-2rem] text-center w-full text-sm text-graphite">
                 {currentImage.caption}
               </div>
             )}

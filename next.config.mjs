@@ -24,12 +24,12 @@ const nextConfig = {
       },
       {
         source: '/project-recommender.html',
-        destination: '/projects/movie-recommendation-system',
+        destination: '/projects/movie-recommendation',
         permanent: true,
       },
       {
         source: '/project-research.html',
-        destination: '/#research', // Research has no dedicated page in new design, redirecting to section
+        destination: '/projects/hybrid-ensemble-forecasting',
         permanent: true,
       }
     ];
