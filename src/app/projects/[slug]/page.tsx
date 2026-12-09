@@ -1,86 +1,68 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { projects } from "@/data/projects";
+import { profile } from "@/data/profile";
+import { SITE_URL } from "@/lib/site";
 import { ProjectHero } from "@/components/project/ProjectHero";
 import { ProjectContent } from "@/components/project/ProjectContent";
 import { ProjectGallery } from "@/components/project/ProjectGallery";
 
-export async function generateStaticParams() {
-  return projects.map((project) => ({
-    slug: project.slug,
-  }));
+type Props = { params: Promise<{ slug: string }> };
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
 }
 
-import { SITE_URL } from "@/lib/site";
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const { slug } = await props.params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) return { title: "Project not found" };
 
-export async function generateMetadata(
-  props: { params: Promise<{ slug: string }> }
-): Promise<Metadata> {
-  const params = await props.params;
-  const project = projects.find((p) => p.slug === params.slug);
-
-  if (!project) {
-    return {
-      title: "Project Not Found",
-    };
-  }
-
-  const title = `${project.title} — Fernando Darren Rachman`;
-
-  const ogImages = project.thumbnail ? [{ url: project.thumbnail }] : undefined;
+  const images = project.thumbnail ? [{ url: project.thumbnail }] : undefined;
 
   return {
-    title: {
-      absolute: title,
-    },
+    title: project.title,
     description: project.description,
+    alternates: { canonical: `/projects/${project.slug}` },
     openGraph: {
-      title,
+      title: `${project.title}, by ${profile.name}`,
       description: project.description,
-      ...(ogImages && { images: ogImages }),
+      url: `/projects/${project.slug}`,
+      ...(images && { images }),
     },
     twitter: {
-      card: project.thumbnail ? "summary_large_image" : "summary",
-      title,
+      card: images ? "summary_large_image" : "summary",
+      title: project.title,
       description: project.description,
-      ...(ogImages && { images: ogImages }),
+      ...(images && { images }),
     },
   };
 }
 
-export default async function ProjectPage(props: { params: Promise<{ slug: string }> }) {
-  const params = await props.params;
-  const project = projects.find((p) => p.slug === params.slug);
+export default async function ProjectPage(props: Props) {
+  const { slug } = await props.params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
 
-  if (!project) {
-    notFound();
-  }
+  const github = project.links?.find((l) => l.type === "github");
+  const paper = project.links?.find((l) => l.type === "paper");
+  const url = `${SITE_URL}/projects/${project.slug}`;
 
-  const githubLink = project.links?.find(l => l.type === "github");
-
-  const jsonLd: Record<string, unknown> = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": project.category === "software" || project.category === "ai" ? "SoftwareSourceCode" : "CreativeWork",
+    "@type": project.category === "research" ? "ScholarlyArticle" : github ? "SoftwareSourceCode" : "CreativeWork",
     name: project.title,
     description: project.description,
-    author: {
-      "@type": "Person",
-      name: "Fernando Darren Rachman"
-    },
-    ...(githubLink && { codeRepository: githubLink.url })
+    url,
+    mainEntityOfPage: url,
+    author: { "@type": "Person", name: profile.name },
+    ...(github && { codeRepository: github.url }),
+    ...(paper && { sameAs: paper.url }),
   };
 
-  if (SITE_URL) {
-    jsonLd.url = `${SITE_URL}/projects/${project.slug}`;
-    jsonLd.mainEntityOfPage = `${SITE_URL}/projects/${project.slug}`;
-  }
-
   return (
-    <article className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+    <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <ProjectHero project={project} />
       <ProjectContent project={project} />
       <ProjectGallery project={project} />

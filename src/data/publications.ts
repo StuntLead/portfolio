@@ -11,6 +11,6 @@ export const publications: Publication[] = [
     pages: "901–910",
     doi: "10.1016/j.procs.2025.09.033",
     url: "https://www.sciencedirect.com/science/article/pii/S1877050925026948",
-    methodology: ["ARIMA", "Random Forest", "LSTM", "Meta-Learner"]
-  }
+    projectSlug: "hybrid-ensemble-forecasting",
+  },
 ];

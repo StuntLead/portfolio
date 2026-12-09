@@ -1,20 +1,18 @@
-# Content Management TODOs
+# Content to-do
 
-This file tracks the remaining content that needs to be supplied to finalize the professional positioning of the portfolio.
+All site content lives in `src/data/`. Edit those files and redeploy.
 
-## Resolved
+## Done
 
-- Professional headline
-- Professional experience
-- Education
-- Current skills taxonomy
+- Headline and intro rewritten from the current CV (`profile.ts`)
+- Experience at Hibank Indonesia, Aula Simfonia Jakarta and DataAnnotation (`experience.ts`)
+- Education with GPA and Dean's List 2025 (`education.ts`)
+- GitHub profile (`https://github.com/StuntLead`)
+- Case studies for the AI CV screener, the e-ticketing API disclosure and the forecasting paper (`projects.ts`)
 
-## Remaining
+## Still to do
 
-Please update the corresponding fields in `src/data/` when the following information is verified:
-
-- [ ] **Verified GitHub Profile URL**: Provide the canonical GitHub URL (update `github` in `profile.ts`).
-- [ ] **Final Resume PDF**: Provide the path to the final PDF (e.g., `/resume/Fernando_Rachman_Resume.pdf`) and update `resumeUrl` in `profile.ts`.
-- [ ] **GPA**: (Optional) Add GPA to `education.ts` if you decide to display it publicly.
-- [ ] **Future / Newer Portfolio Projects**: Add new project objects to `projects.ts` as they are completed.
-- [ ] **Optional Certifications / Credentials**: Can be added as a new data array or integrated into Education/About as needed.
+- [ ] **Replace the CV PDF.** `public/resume/Fernando-Darren-Rachman-CV.pdf` is the older version. Export the current CV and save it under the same name.
+- [ ] **Confirm the LinkedIn URL** in `profile.ts`. The CV uses `/in/fernando-darren-rachman`, while the LinkedIn profile export shows `/in/fernandodarren-rachman`. Use whichever one actually opens your profile, everywhere.
+- [ ] **Confirm availability** in `profile.ts` ("from February 2027") once your BINUS advisor confirms you can work full-time in your final semester. Otherwise change it to July 2027.
+- [ ] **Optional:** add an Open Graph image (1200×630) so links show a preview card.

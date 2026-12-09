@@ -1,13 +1,20 @@
-import { ActionLink } from "@/components/ui/ActionLink";
+import Link from "next/link";
+import { container } from "@/components/layout/Section";
+import { cn } from "@/lib/utils";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-      <h1 className="text-4xl font-bold tracking-tight mb-2">404</h1>
-      <p className="text-muted-foreground mb-8">Page not found.</p>
-      <ActionLink href="/" variant="primary" icon="none">
-        Back to home
-      </ActionLink>
-    </div>
+    <section className={cn(container, "py-24 md:py-32")}>
+      <h1 className="font-serif text-[clamp(2.5rem,6vw,4.5rem)] font-[380] leading-none tracking-[-0.025em]">
+        This page doesn&apos;t exist.
+      </h1>
+      <p className="mt-6 max-w-[34em] text-graphite">
+        The link may be from an older version of this site. Everything current is listed on the{" "}
+        <Link href="/" className="link text-ink">
+          home page
+        </Link>
+        .
+      </p>
+    </section>
   );
 }

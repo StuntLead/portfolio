@@ -1,64 +1,56 @@
 import { profile } from "@/data/profile";
-import { education } from "@/data/education";
-import { Stagger } from "@/components/motion/Stagger";
-import { MotionLink } from "@/components/motion/MotionLink";
+import { container } from "@/components/layout/Section";
+import { cn } from "@/lib/utils";
 
 export function Hero() {
+  const [first, ...rest] = profile.name.split(" ");
+
   return (
-    <section className="py-24 lg:py-32">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-editorial">
-        <Stagger className="max-w-4xl space-y-8" staggerDelay={0.06}>
-          
-          <div className="space-y-4">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground">
-              {profile.name}
-            </h1>
-            <h2 className="text-xl md:text-2xl text-muted-foreground font-medium">
-              {profile.headline}
-            </h2>
-          </div>
-          
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-            {profile.bio}
-          </p>
+    <section aria-label="Introduction" className={cn(container, "pb-16 pt-14 md:pb-24 md:pt-24")}>
+      <h1 className="font-serif text-[clamp(3.25rem,11vw,8rem)] font-[360] leading-[0.92] tracking-[-0.03em]">
+        {first}
+        <br />
+        {rest.join(" ")}
+      </h1>
 
-          <div className="pt-8 border-t border-border flex flex-col sm:flex-row gap-8">
-            <div className="space-y-2 text-sm">
-              {(profile.location || (education.length > 0 && education[0].university)) && (
-                <div className="text-muted-foreground font-mono">
-                  {profile.location && <span>{profile.location}</span>}
-                  {profile.location && education.length > 0 && education[0].university && <span> · </span>}
-                  {education.length > 0 && education[0].university && <span>{education[0].university}</span>}
-                </div>
-              )}
-            </div>
+      <div className="mt-10 grid gap-x-12 gap-y-6 md:mt-16 md:grid-cols-[11rem_1fr] lg:grid-cols-[13rem_1fr]">
+        {profile.location ? <p className="text-meta text-graphite md:pt-1.5">{profile.location}</p> : <span aria-hidden />}
 
-            <div className="flex flex-wrap items-center gap-6 text-sm font-medium">
-              {profile.github && (
-                <div className="block">
-                  <MotionLink href={profile.github} isExternal icon="external" className="text-muted-foreground hover:text-foreground">
-                    GitHub
-                  </MotionLink>
-                </div>
-              )}
-              {profile.linkedin && (
-                <div className="block">
-                  <MotionLink href={profile.linkedin} isExternal icon="external" className="text-muted-foreground hover:text-foreground">
-                    LinkedIn
-                  </MotionLink>
-                </div>
-              )}
-              {profile.resumeUrl && (
-                <div className="block">
-                  <MotionLink href={profile.resumeUrl} isExternal icon="external" className="text-muted-foreground hover:text-foreground">
-                    Résumé
-                  </MotionLink>
-                </div>
-              )}
-            </div>
-          </div>
-          
-        </Stagger>
+        <div>
+          <p className="max-w-[34em] font-serif text-lede">{profile.intro}</p>
+          {profile.availability && <p className="mt-5 max-w-[40em] text-graphite">{profile.availability}</p>}
+
+          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2">
+            {profile.email && (
+              <li>
+                <a className="link" href={`mailto:${profile.email}`}>
+                  {profile.email}
+                </a>
+              </li>
+            )}
+            {profile.linkedin && (
+              <li>
+                <a className="link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+                  LinkedIn
+                </a>
+              </li>
+            )}
+            {profile.github && (
+              <li>
+                <a className="link" href={profile.github} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+              </li>
+            )}
+            {profile.resumeUrl && (
+              <li>
+                <a className="link" href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
+                  CV (PDF)
+                </a>
+              </li>
+            )}
+          </ul>
+        </div>
       </div>
     </section>
   );
